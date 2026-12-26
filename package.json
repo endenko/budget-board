@@ -1,0 +1,13 @@
+{
+  "name": "budget-board",
+  "version": "1.0.0",
+  "description": "BudgetBoard — interactive budget tracker with category limits (0-dep vanilla JS)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "author": "user",
+  "license": "MIT",
+  "keywords": ["budget", "finance", "tracker", "vanilla"]
+}

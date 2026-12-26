@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BudgetBoard — Quản lý ngân sách</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-emoji">💰</span> <span>BudgetBoard</span></div>
+    <div class="month-nav">
+      <button class="nav-btn" id="btnPrevMonth">‹</button>
+      <span class="month-label" id="monthLabel"></span>
+      <button class="nav-btn" id="btnNextMonth">›</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="overview">📊 Tổng quan</button>
+    <button class="tab" data-view="transactions">💸 Giao dịch</button>
+    <button class="tab" data-view="categories">🏷️ Ngân sách</button>
+  </nav>
+
+  <main class="content">
+    <!-- Overview -->
+    <section class="view active" id="view-overview">
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="card">
+        <div class="card-head"><h2>💳 Quỹ theo nhóm</h2></div>
+        <div id="categoryBars"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>🧾 Giao dịch gần đây</h2></div>
+        <div id="recentTx"></div>
+      </div>
+    </section>
+
+    <!-- Transactions -->
+    <section class="view" id="view-transactions">
+      <div class="card add-card">
+        <div class="card-head"><h2>💸 Thêm giao dịch</h2></div>
+        <form id="txForm" class="tx-form">
+          <div class="form-row">
+            <label>Ngân sách
+              <select id="tCategory"></select>
+            </label>
+            <label>Số tiền ₫
+              <input id="tAmount" type="number" min="1000" max="99999999" step="1000" placeholder="250.000" required>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Ngày
+              <input id="tDate" type="date" required>
+            </label>
+            <label>Ghi chú
+              <input id="tNote" type="text" maxlength="200" placeholder="Ví dụ: Grab về nhà">
+            </label>
+          </div>
+          <button type="submit" class="btn-primary">➕ Thêm giao dịch</button>
+        </form>
+      </div>
+
+      <div class="toolbar">
+        <input id="searchTx" type="search" placeholder="🔍 Tìm kiếm..." aria-label="Tìm giao dịch">
+        <select id="filterCategory" aria-label="Lọc theo nhóm"></select>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>📜 Danh sách giao dịch</h2><span class="count-pill" id="txCount"></span></div>
+        <div id="txList"></div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="view" id="view-categories">
+      <div class="card">
+        <div class="card-head"><h2>🏷️ Ngân sách theo nhóm</h2></div>
+        <div id="categoryList"></div>
+        <form id="catForm" class="cat-form">
+          <input id="cName" type="text" maxlength="60" placeholder="Tên nhóm (vd: Ăn uống)" required>
+          <input id="cEmoji" type="text" maxlength="4" placeholder="🍜" aria-label="Emoji">
+          <input id="cLimit" type="number" min="10000" step="100000" placeholder="Ví dụ: 5000000" required>
+          <button type="submit" class="btn-primary">➕ Thêm nhóm</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">BudgetBoard · Ngân sách cá nhân — lưu trên máy bạn</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
